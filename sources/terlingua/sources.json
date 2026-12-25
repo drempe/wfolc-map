@@ -681,5 +681,31 @@
       0.0,
       -1.0
     ]
+  },
+  "lidarTiles": [
+    {
+      "title": "USGS Lidar Point Cloud TX_WestTexas_2018_D19 13RFN455550",
+      "downloadURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/TX_WestTexas_2018_D19/TX_WestTexas_B7_2018/LAZ/USGS_LPC_TX_WestTexas_2018_D19_13RFN455550.laz",
+      "metaUrl": "https://www.sciencebase.gov/catalog/item/5eff15d782ce0afb2440ceef",
+      "sizeInBytes": 104281885,
+      "boundingBox": {
+        "minX": -103.50020504691139,
+        "maxX": -103.48454682093241,
+        "minY": 29.41571929024606,
+        "maxY": 29.429427641110124
+      }
+    }
+  ],
+  "naipGeoTIFF": {
+    "shape": [
+      1870,
+      1905
+    ],
+    "epsg": 3857,
+    "checksums": [
+      489824717,
+      457530448,
+      406090436
+    ]
   }
 }
