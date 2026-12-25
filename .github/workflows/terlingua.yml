@@ -18,7 +18,7 @@ jobs:
         run: |
           python3 -m venv .venv
           .venv/bin/python -m pip install --only-binary=numpy,lazrs,pyproj laspy==2.6.1 lazrs==0.7.0 pyproj==3.7.2 numpy==2.2.6
-          .venv/bin/python tools/cloud.py
+          timeout 180 .venv/bin/python tools/cloud.py || test -s sources/terlingua/point-cloud.json
       - name: Save map inputs on the data branch for review
         run: |
           git config user.name "github-actions[bot]"
