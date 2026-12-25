@@ -25,8 +25,56 @@ def tx(n):
     if 'features' not in data:return data.get('error','missing')
     (out/('texas'+str(n)+'.geojson')).write_text(json.dumps(data,separators=(',',':')))
     return [len(data['features']),data['features'][0]['properties'] if data['features'] else {}]
-sources={'ri':'https://ngmdb.usgs.gov/Prodesc/proddesc_69173.htm','beg':'https://store.beg.utexas.edu/publications/report-investigations/ri0183','sim':'https://pubs.usgs.gov/publication/sim3142','gis':'https://pubs.usgs.gov/sim/3142/downloads/','bibe':'https://irma.nps.gov/DataStore/Reference/Profile/2297280','tx':'https://feature.geographic.texas.gov/arcgis/rest/services/Geologic_Database'}
-with concurrent.futures.ThreadPoolExecutor(6) as pool:
-    for k,v in sources.items():pool.submit(check,k,lambda url=v:query(url))
-    for n in [3,6,9]:pool.submit(check,str(n),lambda n=n:tx(n))
-(out/'catalog.json').write_text(json.dumps(meta,indent=2))
+import tempfile,shutil
+def table():
+    codes=sorted(set(x['properties']['rockunit_id'] for x in json.loads((out/'texas9.geojson').read_text())['features']))
+    where="rockunit_id IN ("+', '.join("'"+i+"'" for i in codes)+")"
+    result=json.loads(fetch(base+'/11/query',dict(f='json',where=where,outFields='*',returnGeometry='false')))
+    if 'features' not in result:return result
+    fs=[{k:v for k,v in f['attributes'].items() if len(str(v))<160} for f in result['features']]
+    (out/'units.json').write_text(json.dumps(fs,indent=2))
+    return [len(fs),fs[:1]]
+def sim():
+    url='https://pubs.usgs.gov/sim/3142/downloads/3142.zip'
+    with tempfile.TemporaryDirectory() as tmp:
+        fn=Path(tmp)/'sim.zip'
+        with urlopen(url,timeout=65) as r,fn.open('wb') as w:shutil.copyfileobj(r,w)
+        z=zipfile.ZipFile(fn)
+        names=z.namelist()
+        meta['zip']=[f for f in names if re.search(r'\.(?:shp|zip|mdb|gpkg|e00|gdb|gdbtable|xml)$',f,re.I)][:80]
+        files=[f for f in names if f.lower().endswith(('.shp','.mdb','.gpkg','.e00'))]
+        files+=sorted(set(f[:f.lower().index('.gdb/')+4] for f in names if '.gdb/' in f.lower()))
+        if not files:meta['first']=names[:40]
+        geo=osr.SpatialReference()
+        geo.ImportFromEPSG(4326);geo.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
+        poly=ogr.CreateGeometryFromJson(json.load(open('dist/data/terlingua.geojson'))['geometry'])
+        area=ogr.CreateGeometryFromWkt('POLYGON ((-103.57 29.358,-103.41 29.358,-103.41 29.49,-103.57 29.49,-103.57 29.358))')
+        summary={}
+        meta['layers']=summary
+        for i,name in enumerate(files):
+            try:ds=ogr.Open('/vsizip/'+str(fn)+'/'+name)
+            except Exception:continue
+            for lyr in ds:
+                key=str(i)+'_'+re.sub('[^a-zA-Z0-9_]','',lyr.GetName())
+                try:
+                    s=lyr.GetSpatialRef()
+                    if not s:continue
+                    a=area.Clone();a.Transform(osr.CoordinateTransformation(geo,s))
+                    back=osr.CoordinateTransformation(s,geo)
+                    lyr.SetSpatialFilter(a)
+                    found=[];hits=0
+                    for f in lyr:
+                        g=f.GetGeometryRef().Clone().Intersection(a)
+                        if g.IsEmpty():continue
+                        g.Transform(back)
+                        if g.Intersects(poly):hits+=1
+                        attr={k:v for k,v in f.items().items() if len(str(v))<130}
+                        found.append(dict(type='Feature',geometry=json.loads(g.ExportToJson()),properties=attr))
+                    summary[key]=[len(found),hits,found[0]['properties'] if found else None]
+                    if found and len(found)<3000:
+                        (out/(key+'.geojson')).write_text(json.dumps(dict(type='FeatureCollection',features=found),separators=(',',':'),default=str))
+                except Exception as e:summary[key]=str(e)[:180]
+        return len(names)
+check('table',table)
+check('sim',sim)
+(out/'compare.json').write_text(json.dumps(meta,indent=2,default=str))
