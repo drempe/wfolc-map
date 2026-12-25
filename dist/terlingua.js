@@ -44,7 +44,7 @@
         .bindPopup(name).addTo(landmarks);
     }
     const regionButton = document.querySelector('#region');
-    function showView(regional = false) {
+    function showView(regional = false, context = false) {
       if (compact.matches) card.open = false;
       const short = innerHeight <= 500;
       const options = {
@@ -52,7 +52,7 @@
         paddingBottomRight:compact.matches ? [24, short ? 65 : 100] : [86,70],
         animate:false
       };
-      map.fitBounds(regional ? bounds.pad(48) : bounds, options);
+      map.fitBounds(regional ? bounds.pad(48) : context ? bounds.pad(1.15) : bounds, options);
     }
     function updateMarker() {
       const regional = map.getZoom() < 14;
@@ -75,7 +75,8 @@
     });
     document.querySelector('#recenter').addEventListener('click', () => showView());
     map.on('zoomend',updateMarker);
-    showView();
+    const initial = new URLSearchParams(location.search).get('view');
+    showView(false,initial === 'geology');
     compact.addEventListener('change', () => {
       card.open = !compact.matches;
       map.invalidateSize();
@@ -167,14 +168,132 @@
       outline.bringToFront();
       boundary.bringToFront();
     }
+    const units = {
+  "Qal": [
+    "Stream alluvium and low terraces",
+    "Holocene",
+    "#fff68c"
+  ],
+  "Qf": [
+    "Colluvium and fan deposits",
+    "Holocene, locally older",
+    "#ffbb53"
+  ],
+  "Qao": [
+    "Older Quaternary deposits",
+    "Pleistocene",
+    "#da9835"
+  ],
+  "Ti": [
+    "Intrusive igneous rocks",
+    "Tertiary, undivided",
+    "#ce5082"
+  ],
+  "Tv": [
+    "Extrusive igneous rocks",
+    "Tertiary, undivided",
+    "#ffa7b0"
+  ],
+  "Tc": [
+    "Chisos Formation",
+    "Eocene\u2013Oligocene",
+    "#e4db51"
+  ],
+  "Kj": [
+    "Javelina Formation",
+    "Late Cretaceous",
+    "#b8cd75"
+  ],
+  "Kag": [
+    "Aguja Formation",
+    "Late Cretaceous",
+    "#8aca8c"
+  ],
+  "Kp": [
+    "Pen Formation",
+    "Late Cretaceous",
+    "#82d5c9"
+  ],
+  "Kbse": [
+    "Boquillas Formation",
+    "Late Cretaceous",
+    "#d1ee88"
+  ],
+  "Kbd": [
+    "Buda Limestone and Del Rio Clay",
+    "Cretaceous",
+    "#538f41"
+  ],
+  "Ks-t": [
+    "Santa Elena, Sue Peaks, Del Carmen and Telephone Canyon units",
+    "Cretaceous",
+    "#639e77"
+  ]
+};
+    const geoControl = document.querySelector('.geology-opacity');
+    const opacity = document.querySelector('#opacity');
+    const panel = document.querySelector('#geology-key');
+    const siteInfo = document.querySelector('#station-info');
+    const geoExtent = L.latLngBounds([[29.365,-103.56],[29.482,-103.42]]);
+    const geoPane = map.createPane('geologicUnits');
+    geoPane.style.zIndex = 380;
+    geoPane.style.opacity = opacity.value / 100;
+    opacity.addEventListener('input', () => {geoPane.style.opacity = opacity.value / 100;});
+    const unitKey = document.querySelector('#unit-key');
+    for (const [id, [name,age,color]] of Object.entries(units)) {
+      const row = document.createElement('div');
+      row.innerHTML = '<i style="background:'+color+'"></i><b>'+id+'</b><span>'+name+'</span>';
+      unitKey.appendChild(row);
+    }
+    let geology, loadingGeology = false;
+    const geologyRenderer = L.svg({pane:'geologicUnits'});
+    async function showGeology() {
+      if (current !== 'geology') {
+        if (geology) geology.remove();
+        return;
+      }
+      if (geology) {geology.addTo(map);return;}
+      if (loadingGeology) return;
+      loadingGeology = true;
+      try {
+        const response = await fetch('data/terlingua-geology.geojson');
+        if (!response.ok) throw new Error('Geology data unavailable');
+        geology = L.geoJSON(await response.json(),{
+          pane:'geologicUnits',renderer:geologyRenderer,smoothFactor:0.3,
+          attribution:'<a href="terlingua-data.html#geology">UT BEG / TxGIO</a>',
+          style:({properties:p}) => p.unit ?
+            {color:'#423b32',weight:0.9,fillColor:units[p.unit][2],fillOpacity:1} :
+            {color:'#75262d',weight:2.5},
+          onEachFeature({properties:p},layer) {
+            const info = p.unit ? units[p.unit] : null;
+            const title = info ? p.unit+' · '+info[0] : p.fault === 2 ? 'Normal fault' : 'Mapped fault';
+            layer.bindTooltip(title,{sticky:true,className:'elevation-label'});
+            layer.bindPopup('<strong>'+title+'</strong>'+(info ? info[1]+'<br>' : '')+'BEG · 1:250,000',{className:'geology-popup'});
+            layer.on('click',()=>{if(compact.matches) card.open=false;});
+          }
+        });
+        if (current === 'geology') {geology.addTo(map); checkGeologyExtent();}
+      } catch(error) {
+        if (current === 'geology') {
+          detailStatus.textContent = 'Geology unavailable. Reload to retry.';
+          detailStatus.hidden = false;
+        }
+      } finally {loadingGeology=false;}
+    }
+    function checkGeologyExtent() {
+      if (current !== 'geology' || !geology) return;
+      detailStatus.hidden = geoExtent.intersects(map.getBounds());
+      if (!detailStatus.hidden) detailStatus.textContent = 'Outside geology coverage. Use Recenter.';
+    }
+    map.on('moveend',checkGeologyExtent);
     function updateDetails() {
       const local = map.getZoom() >= 14 && current !== 'topo';
-      const terrain = local && current === 'lidar';
+      const terrain = local && (current === 'lidar' || current === 'geology');
       if (local) aerialDetail.addTo(map);
       else aerialDetail.remove();
       if (terrain) relief.addTo(map);
       else relief.remove();
-      control.hidden = !local;
+      control.hidden = !local || current === 'geology';
       checkbox.checked = !!contourPrefs[current];
       drawContours();
     }
@@ -187,12 +306,19 @@
 
     function selectBackground(name) {
       detailStatus.hidden = true;
+      if (current === 'geology' && name !== 'geology') map.closePopup();
+      if (name === 'geology' && current !== 'geology' && !compact.matches) card.open=true;
       current = name;
+      const geologic = name === 'geology';
+      geoControl.hidden = panel.hidden = !geologic;
+      siteInfo.hidden = geologic;
+      document.querySelector('.region').textContent = geologic ? 'Geology · Map legend' : 'Big Bend  /  West Texas';
+      showGeology();
       const address = new URL(location.href);
       if (name === 'aerial') address.searchParams.delete('view');
       else address.searchParams.set('view',name);
       history.replaceState(null,'',address);
-      if (name === 'lidar' && (map.getZoom() < 14 || !map.getBounds().intersects(bounds))) showView();
+      if ((name === 'lidar' || geologic) && (map.getZoom() < 14 || !map.getBounds().intersects(bounds))) showView();
       updateDetails();
       buttons.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.basemap === name)));
       if (background && background.isAerial === (name !== 'topo')) return;
@@ -214,8 +340,7 @@
       tiles.addTo(map);
     }
     buttons.forEach(button => button.addEventListener('click', () => selectBackground(button.dataset.basemap)));
-    const initial = new URLSearchParams(location.search).get('view');
-    selectBackground(['lidar','topo'].includes(initial) ? initial : 'aerial');
+    selectBackground(['lidar','geology','topo'].includes(initial) ? initial : 'aerial');
     status.hidden = true;
   } catch (error) {
     status.classList.add('error');

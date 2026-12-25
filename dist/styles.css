@@ -113,3 +113,34 @@
   .terlingua #recenter {padding-inline:9px}
 }
 .terlingua .leaflet-interactive.property-line {pointer-events:visibleStroke}
+
+/* Geology overlays the shaded site relief, with aerial imagery around it. */
+.terlingua #recenter span {display:none}
+.terlingua .basemap-switch button {padding-inline:13px}
+.geology-opacity {position:absolute;left:22px;bottom:105px;z-index:910;padding:10px 14px;font-size:15px}
+.geology-opacity span {display:flex;align-items:center;gap:10px;margin-top:4px}
+.geology-opacity input {width:120px;accent-color:#984200;cursor:pointer}
+#geology-key {font-size:15px}
+#geology-key h2 {margin:0 0 4px;font-size:19px}
+.scale-note {padding-left:10px;border-left:3px solid var(--research)}
+#unit-key>div {display:grid;grid-template-columns:18px 44px 1fr;gap:6px;margin:7px 0;line-height:1.3}
+#unit-key i {width:17px;height:17px;border:1px solid #333f4877;border-radius:3px}
+.fault-key:before {display:inline-block;content:"";width:36px;border-top:2px solid #75262d;vertical-align:middle;margin-right:10px}
+.terlingua .geology-popup .leaflet-popup-content {font:16px/1.45 var(--font);margin:16px 23px;max-width:225px}
+.terlingua .geology-popup .leaflet-popup-content strong {display:block}
+@media(min-width:851px) and (min-height:561px) {
+ .terlingua:has(.geology-opacity:not([hidden])) .station-card {max-height:calc(100% - 210px)}
+}
+@media(max-width:850px), (max-height:560px) {
+ .geology-opacity {left:14px;bottom:96px;font-size:14px;padding:9px 11px}
+ .geology-opacity input {width:105px}
+}
+@media(max-width:480px) {
+ .terlingua .basemap-switch {flex:1}
+ .terlingua .basemap-switch button {padding-inline:5px;font-size:16px;flex:1}
+ .terlingua #recenter {padding-inline:8px}
+}
+@media(max-width:355px) {
+ .terlingua .basemap-switch button {padding-inline:3px;font-size:14px}
+ .terlingua .topbar nav:last-child {gap:5px}
+}

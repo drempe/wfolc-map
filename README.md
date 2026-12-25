@@ -14,6 +14,12 @@ The station view loads local map assets. The natural-color USDA NAIP image (TxGI
 
 The USGS regional background and topographic map load over the network. The station imagery, terrain, contours and boundary remain available if regional tiles fail. Use **Recenter** to return to the property. See `dist/data/terlingua-sources.json` for the source products, grid references and geometry processing.
 
+### Terlingua geology
+
+[Geology](https://drempe.github.io/wfolc-map/terlingua.html?view=geology) opens at a wider view to show the surrounding units. Selecting the Geology button from the station view preserves the current zoom. The opacity slider reveals relief and aerial imagery underneath. Tap a unit for its name and age, or open the station card for the legend.
+
+The 1979 BEG Emory Peak–Presidio sheet (1:250,000) provides regional context. The Geologic Database of Texas supplies unit polygons, fault traces and unit names via TxGIO layers 9, 3 and 11. Coordinates are clipped to the local extract. The boundaries of the extract do not represent geologic contacts. Zooming in does not increase geologic precision. The data page links to the detailed BEG quadrangle publication.
+
 ## Open locally
 
 Serve the `dist` directory with any static web server. For example:

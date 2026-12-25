@@ -96,5 +96,28 @@
       "minY": 29.41571929024606,
       "maxY": 29.429427641110124
     }
+  },
+  "geology": {
+    "title": "Geologic Atlas of Texas, Emory Peak\u2013Presidio sheet",
+    "authors": "V. E. Barnes and others, Bureau of Economic Geology",
+    "year": 1979,
+    "digitization_completed": 2007,
+    "scale_denominator": 250000,
+    "source": "https://store.beg.utexas.edu/publications/geologic-atlas-of-texas/ga0015",
+    "service": "https://feature.geographic.texas.gov/arcgis/rest/services/Geologic_Database/GeologicDatabaseofTexas_250k/MapServer",
+    "layers": {
+      "3": "Fault250K",
+      "9": "RockUnitPoly250K",
+      "11": "tblRockUnit250K"
+    },
+    "credit": "Texas Geographic Information Office, USGS, UTBEG, TWDB",
+    "extent_wgs84": [
+      -103.56,
+      29.365,
+      -103.42,
+      29.482
+    ],
+    "processing": "Geometries clipped to the extent in longitude/latitude. Unit codes retained. Colors adapted for overlay. Use only at regional scale.",
+    "url": "terlingua-geology.geojson"
   }
 }

@@ -8,9 +8,9 @@
 <title>Terlingua Field Station | Jackson School of Geosciences</title>
 <link rel="icon" href="assets/jackson-school.png" type="image/png">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=20261225-lidar">
+<link rel="stylesheet" href="styles.css?v=20261225-geology">
 <script src="vendor/leaflet/leaflet.js" defer></script>
-<script src="terlingua.js?v=20261225-lidar" defer></script>
+<script src="terlingua.js?v=20261225-geology" defer></script>
 </head>
 <body class="terlingua">
 <header class="topbar">
@@ -26,6 +26,7 @@
   <div class="basemap-switch" role="group" aria-label="Map background">
    <button type="button" data-basemap="aerial" aria-pressed="true">Aerial</button>
    <button type="button" data-basemap="lidar" aria-pressed="false">Lidar</button>
+   <button type="button" data-basemap="geology" aria-pressed="false">Geology</button>
    <button type="button" data-basemap="topo" aria-pressed="false">Topo</button>
   </div>
   <button class="button" id="recenter" aria-label="Recenter on the field station" title="Recenter on the field station" type="button">
@@ -40,7 +41,16 @@
    <span class="region">Big Bend &nbsp; / &nbsp; West Texas</span>
    <span class="station-title">Terlingua Field Station</span>
   </summary>
-  <div class="station-copy">
+  <div id="geology-key" class="station-copy" hidden>
+   <h2>Geologic Atlas of Texas</h2>
+   <p>Emory Peak–Presidio sheet · 1979<br>UT Bureau of Economic Geology</p>
+   <p class="scale-note">The source scale is 1:250,000. Contacts are approximate, even at close zoom.</p>
+   <p>Tap a unit for its name and age. Adjust opacity to compare it with the lidar terrain.</p>
+   <div id="unit-key"></div>
+   <p class="fault-key">Mapped fault</p>
+   <a href="terlingua-data.html#geology">Map sources and GIS data</a>
+  </div>
+  <div class="station-copy" id="station-info">
    <p>The Jackson School describes this property near the Christmas Mountains as 40 acres. A residence and separate laboratory support field courses and research in West Texas.</p>
    <a href="https://www.jsg.utexas.edu/news/2026/02/new-west-texas-field-station/" target="_blank" rel="noopener noreferrer">About the station <span aria-hidden="true">↗</span></a>
    <div class="station-data">
@@ -55,6 +65,10 @@
  <div class="boundary-note card"><span aria-hidden="true"></span><span id="legend-label">Approximate boundary</span></div>
  <label class="contour-toggle card" id="contour-control">
   <input id="contours" type="checkbox"><span>1 m contours <small>5 m index</small></span>
+ </label>
+ <label class="geology-opacity card" hidden>
+  <strong>Geology · 1:250,000</strong>
+  <span>Opacity <input id="opacity" type="range" min="0" max="100" step="5" value="65" aria-label="Geology opacity"></span>
  </label>
  <div class="detail-status" role="status" hidden></div>
  <div id="load-status" class="load-status" role="status">Loading map…</div>

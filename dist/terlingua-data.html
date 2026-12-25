@@ -56,6 +56,11 @@ footer{border-top:1px solid #d5d7ce;padding-top:22px;font-size:15px}
 <p>Lines at 1 m intervals include a 100 m buffer around the property. Each line carries its elevation in <code>elev_m</code> and a flag for each 5 m index contour. Coordinates use WGS 84 longitude and latitude.</p>
 <a href="data/terlingua-contours.geojson" download>GeoJSON · 472 KB ↓</a>
 </section>
+<section id="geology">
+<h2>Geologic units and faults</h2>
+<p>The <a href="terlingua.html?view=geology">geology view</a> shows 12 units and mapped faults around the station. The Bureau of Economic Geology’s 1979 <a href="https://store.beg.utexas.edu/publications/geologic-atlas-of-texas/ga0015">Emory Peak–Presidio sheet</a> maps most of the property as colluvium and fan deposits (Qf). At 1:250,000, a millimeter on the printed map represents 250 m on the ground. Check contact locations in the field.</p>
+<a href="data/terlingua-geology.geojson" download>GeoJSON · 192 KB ↓</a>
+</section>
 <section>
 <h2>Approximate property boundary</h2>
 <p>The original JSG outline uses WGS 84 longitude and latitude. Use a surveyed boundary for legal or access decisions.</p>
@@ -64,6 +69,7 @@ footer{border-top:1px solid #d5d7ce;padding-top:22px;font-size:15px}
 </main>
 <footer>
 <h2>Sources and processing</h2>
+<p>Geologic polygons and fault traces come from the <a href="https://feature.geographic.texas.gov/arcgis/rest/services/Geologic_Database/GeologicDatabaseofTexas_250k/MapServer">Geologic Database of Texas</a> (TxGIO, USGS, UT BEG and TWDB). The station map uses adapted colors and shorter unit descriptions. For finer detail, see the Bureau’s <a href="https://store.beg.utexas.edu/publications/report-of-investigations/ri0183">1:24,000 Hen Egg Mountain and Christmas Mountains map</a> by Henry, Price and Miser (1989), sold separately.</p>
 <p>The <a href="https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer">Texas NAIP imagery service</a> supplies the aerial layer. The <a href="https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/TX_WestTexas_2018_D19/TIFF/USGS_1M_13_x64y326_TX_WestTexas_2018_D19.tif">original USGS 1 m elevation tile</a> comes from the <a href="https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/metadata/TX_WestTexas_2018_D19/TX_WestTexas_B1_2018/reports/TX_WestTexas_2018_D19_Lidar_Mapping_report.pdf">West Texas lidar survey</a>. The map uses 2× vertical exaggeration for shading only. Elevation values and contour intervals retain their original scale.</p>
 <p><a href="data/terlingua-sources.json">View source and processing metadata</a></p>
 </footer>
