@@ -1,0 +1,81 @@
+{
+  "tx": [
+    "https://feature.geographic.texas.gov/arcgis/help/en/rest/router.html?f=rest/services/Geologic_Database",
+    "https://feature.geographic.texas.gov/arcgis/rest/services/Geologic_Database",
+    "https://feature.geographic.texas.gov/arcgis/rest/services/Geologic_Database/GeologicDatabaseofTexas_250k/MapServer",
+    "https://feature.geographic.texas.gov/arcgis/rest/services/Geologic_Database/Geologic_Atlas_Index/MapServer",
+    "https://feature.geographic.texas.gov/arcgis/rest/services/Geologic_Database?f=geositemap",
+    "https://feature.geographic.texas.gov/arcgis/rest/services/Geologic_Database?f=pjson",
+    "https://feature.geographic.texas.gov/arcgis/rest/services/Geologic_Database?f=sitemap",
+    "https://feature.geographic.texas.gov/arcgis/services/Geologic_Database?wsdl"
+  ],
+  "3": [
+    54,
+    {
+      "objectid": 337,
+      "fault_cd": 2,
+      "beg_origin_cd": "EP",
+      "st_length(shape)": 1115.7601406960134
+    }
+  ],
+  "beg": "HTTP Error 404: Not Found",
+  "6": [
+    0,
+    {}
+  ],
+  "gis": [
+    "https://pubs.usgs.gov/pubs/sim/3142/",
+    "https://pubs.usgs.gov/sim/3142/downloads/3142.tar.gz",
+    "https://pubs.usgs.gov/sim/3142/downloads/3142.zip"
+  ],
+  "sim": [
+    "https://doi.org/10.3133/sim3142",
+    "https://pubs.usgs.gov/publication/sim3142?mimetype=dublincore",
+    "https://pubs.usgs.gov/publication/sim3142?mimetype=ris",
+    "https://pubs.usgs.gov/sim/3142/",
+    "https://pubs.usgs.gov/thumbnails/sim_3142.gif",
+    "https://www.usgs.gov/accessibility-and-us-geological-survey",
+    "https://www.usgs.gov/sitemap.html"
+  ],
+  "9": [
+    174,
+    {
+      "objectid": 14047,
+      "rockunit_cd": "Ti",
+      "beg_origin_cd": "EP",
+      "rockunit_id": "Ti_EP",
+      "c": 31,
+      "m": 100,
+      "y": 55,
+      "k": 0,
+      "pattern_id": null,
+      "p_c": null,
+      "p_m": null,
+      "p_y": null,
+      "p_k": null,
+      "st_area(shape)": 12755686.154277967,
+      "st_perimeter(shape)": 33598.42036040607
+    }
+  ],
+  "ri": [
+    "http://facebook.com/usgeologicalsurvey",
+    "http://flickr.com/usgeologicalsurvey",
+    "https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.css?v=1.7",
+    "https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.js?v=1.7",
+    "https://doi.org/10.23867/RI0183D",
+    "https://ngmdb.usgs.gov/Geolex/search",
+    "https://ngmdb.usgs.gov/dev/template_assets/images/favicon.ico",
+    "https://ngmdb.usgs.gov/mapview/",
+    "https://ngmdb.usgs.gov/mapview/?center=-103.5,29.4375&zoom=14",
+    "https://ngmdb.usgs.gov/nationalgeology/",
+    "https://ngmdb.usgs.gov/ngm-bin/count_pub_refs.pl?publisher=TXBEG&url=http%3A%2F%2Fbegstore.beg.utexas.edu%2Fstore%2F&refer=http%3A%2F%2Fngmdb.usgs.gov%2FProdesc%2Fproddesc_69173.htm&ref_type=o",
+    "https://ngmdb.usgs.gov/ngm-bin/count_pub_refs.pl?publisher=TXBEG&url=http%3A%2F%2Fwww.beg.utexas.edu%2F&refer=http%3A%2F%2Fngmdb.usgs.gov%2FProdesc%2Fproddesc_69173.htm&ref_type=p",
+    "https://www.stategeologists.org/",
+    "https://www.usgs.gov/programs/national-cooperative-geologic-mapping-program"
+  ],
+  "bibe": [
+    "https://irma.nps.gov/DataStore/FileSource/Get/2297280?filename=bibe_geology_metadata_faq.pdf",
+    "https://irma.nps.gov/DataStore/Resources/Scripts_Modern/Shared/BBoxMap.js?id=3191",
+    "https://irma.nps.gov/DataStore/Resources/Scripts_Modern/Shared/MapLibreLoader.js?id=3191"
+  ]
+}
