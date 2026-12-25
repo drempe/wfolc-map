@@ -8,7 +8,11 @@ The [White Family Outdoor Learning Center](https://drempe.github.io/wfolc-map/) 
 
 The interactive regional map labels two landmarks near the field station. [Terlingua](https://www.tshaonline.org/handbook/entries/terlingua-tx) uses the Texas State Historical Association town coordinates. [Christmas Mountains](https://mapcarta.com/23383392) uses the GeoNames reference point for the range. The orange marker identifies the field station.
 
-The 40 acres and facilities description come from the [Jackson School announcement](https://www.jsg.utexas.edu/news/2026/02/new-west-texas-field-station/). The [USDA/USGS aerial imagery](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer) and [USGS topographic map](https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer) load over the network. If tiles are missing, a local latitude/longitude grid remains behind the outline. Use **Recenter** to return to the property after exploring the region.
+The 40 acres and facilities description come from the [Jackson School announcement](https://www.jsg.utexas.edu/news/2026/02/new-west-texas-field-station/). The [station downloads](https://drempe.github.io/wfolc-map/terlingua-data.html) include imagery, elevation, contours, lidar point data and processing metadata.
+
+The station view loads local map assets. The natural-color USDA NAIP image (TxGIO, September 29, 2022) has 60 cm ground resolution and about 350 m of context. The [lidar view](https://drempe.github.io/wfolc-map/terlingua.html?view=lidar) uses the USGS 3DEP West Texas 1 m bare-earth DEM from the February–May 2019 survey. Elevations are in meters relative to NAVD 88. Only the hillshade uses 2× vertical exaggeration. Contours and terrain extend 100 m beyond the approximate property outline. The 1 m contours have a 5 m index and can also be enabled on the aerial view. Hover over a contour for elevation.
+
+The USGS regional background and topographic map load over the network. The station imagery, terrain, contours and boundary remain available if regional tiles fail. Use **Recenter** to return to the property. See `dist/data/terlingua-sources.json` for the source products, grid references and geometry processing.
 
 ## Open locally
 

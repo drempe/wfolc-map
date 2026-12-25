@@ -1,0 +1,100 @@
+{
+  "retrieved": "2026-12-25",
+  "boundary": "terlingua.geojson",
+  "aerial": {
+    "dataset": "naip-2022-nccir-60cm_2903373_20220929",
+    "provider": "USDA National Agriculture Imagery Program via Texas Geographic Information Office",
+    "date": "2022-09-29",
+    "native_ground_sample_distance_m": 0.6,
+    "crs": "EPSG:3857",
+    "bands": [
+      "red",
+      "green",
+      "blue"
+    ],
+    "service": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer",
+    "request": {
+      "bbox": "-11521198.566168807,3429019.431301325,-11519910.843282778,3430331.6691536065",
+      "bboxSR": 3857,
+      "imageSR": 3857,
+      "size": "1870,1905",
+      "bandIds": "0,1,2",
+      "format": "png",
+      "f": "image",
+      "interpolation": "RSP_BilinearInterpolation",
+      "adjustAspectRatio": "false"
+    },
+    "geotiff": "terlingua-aerial.tif",
+    "rgb_band_sums": [
+      489824717,
+      457530448,
+      406090436
+    ]
+  },
+  "elevation": {
+    "title": "USGS 1 Meter 13 x64y326 TX_WestTexas_2018_D19",
+    "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/TX_WestTexas_2018_D19/TIFF/USGS_1M_13_x64y326_TX_WestTexas_2018_D19.tif",
+    "publicationDate": "2021-06-17",
+    "sourceId": "60ddf7c5d34e3a6dca28aee4",
+    "metaUrl": "https://www.sciencebase.gov/catalog/item/60ddf7c5d34e3a6dca28aee4",
+    "boundingBox": {
+      "minX": -103.55751993799998,
+      "maxX": -103.45314962499998,
+      "minY": 29.37025334200007,
+      "maxY": 29.461632782000038
+    },
+    "agency": "USGS 3D Elevation Program",
+    "product": "Lidar-derived bare-earth digital elevation model",
+    "acquisition_range": [
+      "2019-02-16",
+      "2019-05-14"
+    ],
+    "catalog": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/124927",
+    "vertical_datum": "NAVD 88",
+    "horizontal_crs": "NAD83 / UTM zone 13N (EPSG:26913)",
+    "grid_spacing_m": 1,
+    "vertical_unit": "m",
+    "geotiff": "terlingua-dem.tif",
+    "clip_transform": [
+      646050.9999907566,
+      1,
+      0,
+      3256222.000007432,
+      0,
+      -1
+    ],
+    "clip_shape_rows_columns": [
+      707,
+      679
+    ],
+    "clip_resampled": false,
+    "valid_cells_in_polygon": 180667,
+    "property_minimum_m": 997.064,
+    "property_maximum_m": 1040.971
+  },
+  "map": {
+    "terrain": "Multidirectional hillshade with 2x vertical exaggeration and elevation tint. Only the shading uses exaggeration.",
+    "terrain_and_contour_buffer_m": 100,
+    "contours": "terlingua-contours.geojson",
+    "contour_crs": "WGS 84 (CRS84)",
+    "interval_m": 1,
+    "index_m": 5,
+    "minimum_length_m": 3,
+    "simplification_m": 0.25,
+    "coordinate_decimals": 6,
+    "features": 287,
+    "index_features": 55
+  },
+  "point_cloud": {
+    "title": "USGS Lidar Point Cloud TX_WestTexas_2018_D19 13RFN455550",
+    "downloadURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/TX_WestTexas_2018_D19/TX_WestTexas_B7_2018/LAZ/USGS_LPC_TX_WestTexas_2018_D19_13RFN455550.laz",
+    "metaUrl": "https://www.sciencebase.gov/catalog/item/5eff15d782ce0afb2440ceef",
+    "sizeInBytes": 104281885,
+    "boundingBox": {
+      "minX": -103.50020504691139,
+      "maxX": -103.48454682093241,
+      "minY": 29.41571929024606,
+      "maxY": 29.429427641110124
+    }
+  }
+}

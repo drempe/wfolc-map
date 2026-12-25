@@ -8,9 +8,9 @@
 <title>Terlingua Field Station | Jackson School of Geosciences</title>
 <link rel="icon" href="assets/jackson-school.png" type="image/png">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=20261225-boundary">
+<link rel="stylesheet" href="styles.css?v=20261225-lidar">
 <script src="vendor/leaflet/leaflet.js" defer></script>
-<script src="terlingua.js?v=20261225-boundary" defer></script>
+<script src="terlingua.js?v=20261225-lidar" defer></script>
 </head>
 <body class="terlingua">
 <header class="topbar">
@@ -25,10 +25,11 @@
  <nav aria-label="Map controls">
   <div class="basemap-switch" role="group" aria-label="Map background">
    <button type="button" data-basemap="aerial" aria-pressed="true">Aerial</button>
+   <button type="button" data-basemap="lidar" aria-pressed="false">Lidar</button>
    <button type="button" data-basemap="topo" aria-pressed="false">Topo</button>
   </div>
-  <button class="button" id="recenter" type="button">
-   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>Recenter
+  <button class="button" id="recenter" aria-label="Recenter on the field station" title="Recenter on the field station" type="button">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg><span>Recenter</span>
   </button>
  </nav>
 </header>
@@ -42,12 +43,22 @@
   <div class="station-copy">
    <p>The Jackson School describes this property near the Christmas Mountains as 40 acres. A residence and separate laboratory support field courses and research in West Texas.</p>
    <a href="https://www.jsg.utexas.edu/news/2026/02/new-west-texas-field-station/" target="_blank" rel="noopener noreferrer">About the station <span aria-hidden="true">↗</span></a>
+   <div class="station-data">
+    <h2>Station data</h2>
+    <p>USDA aerial imagery · September 2022<br>USGS lidar · February–May 2019</p>
+    <p>Ground elevation ranges from 997 to 1,041 m across the mapped property (NAVD 88).</p>
+    <a href="terlingua-data.html">Download imagery and elevation data</a>
+   </div>
    <button class="button" type="button" id="region">View Big Bend region</button>
   </div>
  </details>
  <div class="boundary-note card"><span aria-hidden="true"></span><span id="legend-label">Approximate boundary</span></div>
+ <label class="contour-toggle card" id="contour-control">
+  <input id="contours" type="checkbox"><span>1 m contours <small>5 m index</small></span>
+ </label>
+ <div class="detail-status" role="status" hidden></div>
  <div id="load-status" class="load-status" role="status">Loading map…</div>
- <div class="tile-status" role="status" hidden>USGS background unavailable</div>
+ <div class="tile-status" role="status" hidden>Regional background unavailable</div>
 </main>
 <noscript>This interactive map requires JavaScript.</noscript>
 </body>

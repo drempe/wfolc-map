@@ -17,7 +17,7 @@
       interactive:false, style:{color:'#fffefa',weight:6,opacity:0.95,fill:false}
     }).addTo(map);
     const boundary = L.geoJSON(station, {
-      style:{color:'#af4c00',weight:4,dashArray:'11 7',fillColor:'#ffbb48',fillOpacity:0.09}
+      className:'property-line',style:{color:'#af4c00',weight:4,dashArray:'11 7',fillColor:'#ffbb48',fillOpacity:0.09}
     }).addTo(map);
     const bounds = outline.getBounds();
     const center = bounds.getCenter();
@@ -113,11 +113,92 @@
 
     const notice = document.querySelector('.tile-status');
     const buttons = document.querySelectorAll('[data-basemap]');
-    let background;
+    const detailBounds = {"terrain": [[29.420401223596617, -103.49445852424886], [29.426855377387476, -103.48736894462475]], "aerial": [[29.41849315505709, -103.49668763365355], [29.428760665200173, -103.48511982215123]]};
+    const aerialDetail = L.imageOverlay('assets/terlingua-aerial.webp',detailBounds.aerial,{
+      zIndex:2, attribution:'<a href="terlingua-data.html">USDA / TxGIO</a>'
+    });
+    const relief = L.imageOverlay('assets/terlingua-terrain.webp',detailBounds.terrain,{
+      zIndex:3, attribution:'<a href="terlingua-data.html">USGS 3DEP</a>'
+    });
+    const detailStatus = document.querySelector('.detail-status');
+    const checkbox = document.querySelector('#contours');
+    const control = document.querySelector('#contour-control');
+    const contourPrefs = {aerial:false, lidar:true};
+    let background, current, contours, pending = false;
+    for (const layer of [aerialDetail,relief]) {
+      layer.on('error', () => {
+        if (!map.hasLayer(layer)) return;
+        detailStatus.hidden = false;
+        detailStatus.textContent = 'Station image unavailable. Refresh to retry.';
+      });
+    }
+    async function drawContours() {
+      if (control.hidden || !checkbox.checked) {
+        if (contours) contours.remove();
+        return;
+      }
+      if (!contours) {
+        if (pending) return;
+        pending = true;
+        try {
+          const result = await fetch('data/terlingua-contours.geojson');
+          if (!result.ok) throw new Error('Unavailable elevation contours');
+          contours = L.geoJSON(await result.json(),{
+            smoothFactor:0.5,
+            onEachFeature(feature,layer) {
+              layer.bindTooltip(feature.properties.elev_m.toLocaleString('en-US')+' m NAVD 88',
+                {sticky:true,className:'elevation-label'});
+            }
+          });
+        } catch (error) {
+          detailStatus.textContent = 'Contours unavailable. Toggle to retry.';
+          detailStatus.hidden = false;
+          checkbox.checked = false;
+          return;
+        } finally { pending = false; }
+      }
+      if (control.hidden || !checkbox.checked) return;
+      contours.setStyle(f => ({
+        color:current==='lidar' ? (f.properties.index ? '#695434' : '#857555') :
+          (f.properties.index ? '#ffe397' : '#fff9da'),
+        weight:f.properties.index ? 1.25 : 0.6, opacity:f.properties.index ? 0.9 : 0.66
+      }));
+      contours.addTo(map);
+      outline.bringToFront();
+      boundary.bringToFront();
+    }
+    function updateDetails() {
+      const local = map.getZoom() >= 14 && current !== 'topo';
+      const terrain = local && current === 'lidar';
+      if (local) aerialDetail.addTo(map);
+      else aerialDetail.remove();
+      if (terrain) relief.addTo(map);
+      else relief.remove();
+      control.hidden = !local;
+      checkbox.checked = !!contourPrefs[current];
+      drawContours();
+    }
+    checkbox.addEventListener('change', () => {
+      detailStatus.hidden = true;
+      contourPrefs[current] = checkbox.checked;
+      drawContours();
+    });
+    map.on('zoomend',updateDetails);
+
     function selectBackground(name) {
+      detailStatus.hidden = true;
+      current = name;
+      const address = new URL(location.href);
+      if (name === 'aerial') address.searchParams.delete('view');
+      else address.searchParams.set('view',name);
+      history.replaceState(null,'',address);
+      if (name === 'lidar' && (map.getZoom() < 14 || !map.getBounds().intersects(bounds))) showView();
+      updateDetails();
+      buttons.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.basemap === name)));
+      if (background && background.isAerial === (name !== 'topo')) return;
       if (background) background.remove();
       notice.hidden = true;
-      const aerial = name === 'aerial';
+      const aerial = name !== 'topo';
       const service = aerial ? 'USGSImageryOnly' : 'USGSTopo';
       const source = 'https://basemap.nationalmap.gov/arcgis/rest/services/'+service+'/MapServer';
       const tiles = L.tileLayer(source+'/tile/{z}/{y}/{x}', {
@@ -129,11 +210,12 @@
         if (background === tiles && !tiles.getContainer().querySelector('img:not(.leaflet-tile-loaded)')) notice.hidden = true;
       });
       background = tiles;
+      tiles.isAerial = aerial;
       tiles.addTo(map);
-      buttons.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.basemap === name)));
     }
     buttons.forEach(button => button.addEventListener('click', () => selectBackground(button.dataset.basemap)));
-    selectBackground('aerial');
+    const initial = new URLSearchParams(location.search).get('view');
+    selectBackground(['lidar','topo'].includes(initial) ? initial : 'aerial');
     status.hidden = true;
   } catch (error) {
     status.classList.add('error');

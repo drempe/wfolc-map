@@ -84,3 +84,32 @@
 
 .boundary-note.regional span:first-child {width:14px; height:14px; border-radius:50%; background:#b95000; border:2px solid white; box-shadow:0 0 0 1px #b95000}
 .landmark {background:#334f5e; border:2px solid white; border-radius:50%; box-shadow:0 1px 4px #0008}
+
+/* Terlingua site detail */
+.station-data {margin-top:14px; padding-top:12px; border-top:1px solid var(--edge); font-size:15px}
+.station-data h2 {font-size:16px; margin:0 0 6px}
+.terlingua .station-card {max-height:calc(100% - 189px)}
+.contour-toggle {position:absolute; left:22px; bottom:104px; z-index:910; font-size:16px;
+ display:flex; gap:9px; align-items:center; padding:11px 13px; cursor:pointer}
+.contour-toggle input {margin:0; width:18px; height:18px; accent-color:#984200}
+.contour-toggle small {color:#57624f; margin-left:5px}
+.terlingua .tile-status,.detail-status {top:12px; right:12px; left:auto; bottom:auto; position:absolute;
+ z-index:910; font-size:14px; background:var(--paper); padding:6px 10px; border-radius:5px}
+.terlingua .detail-status {top:52px}
+.terlingua .leaflet-control-attribution {max-width:calc(100vw - 130px); text-align:right}
+.terlingua .elevation-label {font-size:14px; padding:5px 8px; pointer-events:none}
+@media(max-width:1150px) {.terlingua .basemap-switch button {padding-inline:12px}}
+@media(max-width:940px) {.terlingua #recenter span {display:none}}
+@media(max-width:850px), (max-height:560px) {
+  .terlingua .station-card {max-height:calc(100% - 28px)}
+  .contour-toggle {bottom:97px; left:14px; padding:10px; font-size:14px}
+  .terlingua .tile-status,.terlingua .detail-status {top:auto; bottom:148px}
+  .terlingua .detail-status {bottom:182px}
+  .terlingua .leaflet-control-attribution {font-size:11px; max-width:calc(100vw - 105px)}
+  .terlingua .leaflet-control-zoom {margin-bottom:16px!important}
+}
+@media(max-width:390px) {
+  .terlingua .basemap-switch button {padding-inline:9px}
+  .terlingua #recenter {padding-inline:9px}
+}
+.terlingua .leaflet-interactive.property-line {pointer-events:visibleStroke}
