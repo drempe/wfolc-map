@@ -1,0 +1,23 @@
+{
+  "table": [
+    12,
+    [
+      {
+        "objectid": 686,
+        "rockunit_no": 734,
+        "rockunit_id": "Tv_EP",
+        "rockunit_cd": "Tv",
+        "short_nm": "Igneous rocks",
+        "long_nm": "Extrusive igneous rocks",
+        "description": "Mapped separately in Black Gap area",
+        "period": "Tertiary",
+        "geoorder_no": "496",
+        "sheet_nm": "Emory Peak - Presidio",
+        "sheet_cd": "EP",
+        "epoch_or_series": "Tertiary undivided",
+        "group_": null
+      }
+    ]
+  ],
+  "sim": "HTTP Error 403: Forbidden"
+}
