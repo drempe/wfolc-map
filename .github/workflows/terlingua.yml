@@ -2,7 +2,7 @@ name: Prepare Terlingua map data
 on:
   push:
     branches: [terlingua-map-data]
-    paths: ['tools/terlingua.py', '.github/workflows/terlingua.yml']
+    paths: ['tools/terlingua.py', 'tools/cloud.py', '.github/workflows/terlingua.yml']
 permissions:
   contents: write
 jobs:
@@ -11,10 +11,11 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Install raster tools
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-gdal python3-numpy python3-pil
-      - name: Clip public elevation and aerial data to the station
-        run: /usr/bin/python3 tools/terlingua.py
+      - name: Clip and validate the USGS lidar point cloud
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --only-binary=:all: laspy==2.6.1 lazrs==0.7.0 pyproj==3.7.2 numpy==2.2.6
+          .venv/bin/python tools/cloud.py
       - name: Save map inputs on the data branch for review
         run: |
           git config user.name "github-actions[bot]"
