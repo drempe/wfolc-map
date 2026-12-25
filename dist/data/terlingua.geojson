@@ -1,0 +1,39 @@
+{
+  "type": "Feature",
+  "properties": {
+    "name": "JSG Terlingua Field Station",
+    "source": "JSG Terlingua Field Station.kmz",
+    "accuracy": "Approximate property outline. Not a survey."
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -103.4930779033994,
+          29.42163738114164
+        ],
+        [
+          -103.4888180994924,
+          29.42171577040902
+        ],
+        [
+          -103.4887295524054,
+          29.42561665958746
+        ],
+        [
+          -103.4930394484471,
+          29.42559288610828
+        ],
+        [
+          -103.4930266716713,
+          29.42556901317684
+        ],
+        [
+          -103.4930779033994,
+          29.42163738114164
+        ]
+      ]
+    ]
+  }
+}

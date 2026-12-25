@@ -2,6 +2,9 @@
 (async () => {
   const status = document.querySelector('#load-status');
   try {
+    const response = await fetch('data/terlingua.geojson');
+    if (!response.ok) throw new Error('Missing station boundary');
+    const station = await response.json();
     const map = L.map('map', {
       minZoom: 8, maxZoom: 20, zoomSnap: 0.25, zoomControl: false,
       maxBounds: [[27,-107],[32,-100]], attributionControl: false
@@ -10,43 +13,73 @@
     L.control.scale({imperial:false}).addTo(map);
     L.control.attribution({prefix:false}).addTo(map);
 
-    // Regional reference points only. Sources are listed in the README.
-    const landmarks = [
-      {name:'Terlingua', location:[29.321586,-103.6160191]},
-      {name:'Christmas Mountains', location:[29.43325,-103.4424]}
-    ];
+    const outline = L.geoJSON(station, {
+      interactive:false, style:{color:'#fffefa',weight:6,opacity:0.95,fill:false}
+    }).addTo(map);
+    const boundary = L.geoJSON(station, {
+      style:{color:'#af4c00',weight:4,dashArray:'11 7',fillColor:'#ffbb48',fillOpacity:0.09}
+    }).addTo(map);
+    const bounds = outline.getBounds();
+    const center = bounds.getCenter();
     const card = document.querySelector('.station-card');
     const compact = matchMedia('(max-width:850px), (max-height:560px)');
     card.open = !compact.matches;
-    const markers = landmarks.map(({name,location}) => {
-      const marker = L.marker(location, {
-        title:'Zoom to '+name, alt:'Zoom to '+name,
-        icon:L.divIcon({className:'landmark',iconSize:[16,16]})
-      }).bindTooltip(name, {
-        permanent:true, direction:'top', offset:[0,-10], className:'landmark-label'
-      }).addTo(map);
-      marker.on('click', () => {
-        card.open = false;
-        map.setView(location,13,{animate:false});
-      });
-      return marker;
+    boundary.on('click', () => {card.open = !card.open;});
+    const pin = L.marker(center, {
+      title:'Zoom to Terlingua Field Station',
+      alt:'Zoom to Terlingua Field Station',
+      icon:L.divIcon({className:'station-pin',iconSize:[20,20]})
+    }).bindTooltip('Terlingua Field Station', {
+      permanent:true, direction:'top', offset:[0,-12], className:'station-pin-label'
     });
-    const bounds = L.featureGroup(markers).getBounds();
-    function showView() {
+    // Keep the two regional reference points distinct from the property pin.
+    const landmarks = L.layerGroup();
+    for (const [name,point] of [
+      ['Terlingua',[29.321586,-103.6160191]],
+      ['Christmas Mountains',[29.43325,-103.4424]]
+    ]) {
+      L.marker(point, {
+        title:name, alt:name, icon:L.divIcon({className:'landmark',iconSize:[14,14]})
+      }).bindTooltip(name, {direction:'bottom',offset:[0,8]})
+        .bindPopup(name).addTo(landmarks);
+    }
+    const regionButton = document.querySelector('#region');
+    function showView(regional = false) {
       if (compact.matches) card.open = false;
       const short = innerHeight <= 500;
-      map.fitBounds(bounds, {
-        paddingTopLeft:compact.matches ? [70,short ? 110 : 145] : [420,105],
-        paddingBottomRight:compact.matches ? [105,short ? 55 : 125] : [125,115],
-        maxZoom:12, animate:false
-      });
+      const options = {
+        paddingTopLeft:compact.matches ? [24, short ? 70 : 110] : [380,50],
+        paddingBottomRight:compact.matches ? [24, short ? 65 : 100] : [86,70],
+        animate:false
+      };
+      map.fitBounds(regional ? bounds.pad(48) : bounds, options);
     }
-    document.querySelector('#recenter').addEventListener('click',showView);
+    function updateMarker() {
+      const regional = map.getZoom() < 14;
+      if (regional) {
+        landmarks.addTo(map);
+        pin.addTo(map);
+      } else {
+        landmarks.remove();
+        pin.remove();
+      }
+      document.querySelector('.boundary-note').classList.toggle('regional',regional);
+      document.querySelector('#legend-label').textContent = regional ? 'Field station' : 'Approximate boundary';
+      regionButton.textContent = regional ? 'View property' : 'View Big Bend region';
+    }
+    pin.on('click', () => showView());
+    regionButton.addEventListener('click', () => {
+      const regional = map.getZoom() >= 14;
+      if (regional) selectBackground('topo');
+      showView(regional);
+    });
+    document.querySelector('#recenter').addEventListener('click', () => showView());
+    map.on('zoomend',updateMarker);
     showView();
     compact.addEventListener('change', () => {
       card.open = !compact.matches;
       map.invalidateSize();
-      showView();
+      showView(map.getZoom() < 14);
     });
 
     // Keep geographic context behind missing tiles without a second remote service.
@@ -57,6 +90,7 @@
       grid.clearLayers();
       const view = map.getBounds();
       const span = view.getEast() - view.getWest();
+      if (!Number.isFinite(span) || span <= 0 || !map.getSize().x) return;
       const step = 10 ** Math.floor(Math.log10(span * 150 / map.getSize().x));
       const spacing = [1,2,5,10].map(n => n*step).find(s => s*map.getSize().x >= span*100) || step*10;
       const decimals = Math.max(0,-Math.floor(Math.log10(spacing)));
@@ -99,7 +133,7 @@
       buttons.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.basemap === name)));
     }
     buttons.forEach(button => button.addEventListener('click', () => selectBackground(button.dataset.basemap)));
-    selectBackground('topo');
+    selectBackground('aerial');
     status.hidden = true;
   } catch (error) {
     status.classList.add('error');

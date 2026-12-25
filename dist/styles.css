@@ -42,7 +42,7 @@
 /* Terlingua */
 .terlingua #map {background:#edeadf}
 .terlingua .leaflet-tile:not(.leaflet-tile-loaded) {visibility:hidden}
-.station-card,.region-key,.tile-status {position:absolute; left:22px; z-index:900}
+.station-card,.boundary-note,.tile-status {position:absolute; left:22px; z-index:900}
 .station-card {top:22px; width:322px; max-width:calc(100% - 28px); max-height:calc(100% - 105px); overflow:auto; z-index:1000}
 .station-card summary {cursor:pointer; list-style:none; padding:19px 20px 16px; position:relative}
 .station-card summary::-webkit-details-marker {display:none}
@@ -55,22 +55,22 @@
 .station-copy {padding:0 20px 20px; font:16px/1.48 var(--font)}
 .station-copy p {margin:0 0 10px}
 .station-copy a {color:#884000; text-underline-offset:3px}
-.station-copy .map-scope {margin:16px 0 0; padding-top:12px; border-top:1px solid var(--edge); font-size:15px}
-.region-key {bottom:54px; padding:10px 13px; font-size:16px; display:flex; gap:10px; align-items:center}
-.region-key span {width:12px; height:12px; border-radius:50%; background:#b95000}
+.station-copy button {margin-top:18px; width:100%; font-size:16px}
+.boundary-note {bottom:54px; padding:10px 13px; font-size:16px; display:flex; gap:10px; align-items:center}
+.boundary-note span:first-child {width:26px; height:16px; border:3px dashed #ad4d00; background:#ffc45344}
 .tile-status {bottom:104px; font-size:14px; background:var(--paper); padding:5px 9px; border-radius:5px}
 .terlingua .leaflet-control-attribution {font:12px/1.5 var(--font); background:#fffefaed}
 .terlingua .leaflet-control-scale {margin:0 0 16px 22px}
 .terlingua .leaflet-control-scale-line {font:13px var(--font); background:var(--paper); color:var(--ink)}
 .terlingua .leaflet-control-zoom {margin-bottom:12px!important}
-.landmark {border:3px solid white; border-radius:50%; background:#b95000; box-shadow:0 1px 5px #231b11ad}
-.landmark-label {font:bold 15px var(--font); padding:6px 9px}
+.station-pin {border:3px solid white; border-radius:50%; background:#b95000; box-shadow:0 1px 5px #231b11ad}
+.station-pin-label {font:bold 15px var(--font); padding:6px 9px}
 .grid-label {font:12px var(--font); color:#68695d; white-space:nowrap; text-shadow:0 0 3px white}
 @media(max-width:850px), (max-height:560px) {
   .station-card {top:14px; left:14px; max-height:calc(100% - 28px)}
   .station-card summary {padding:12px 16px}
   .station-title {font-size:21px; margin-top:4px}
-  .region-key {bottom:53px; left:14px; padding:8px 10px; font-size:14px}
+  .boundary-note {bottom:53px; left:14px; padding:8px 10px; font-size:14px}
   .tile-status {bottom:98px; left:14px; font-size:12px}
   .terlingua .leaflet-control-scale {margin:0 0 22px 14px}
 }
@@ -81,3 +81,6 @@
   .terlingua .stations {margin:0}
   .terlingua .station-title {margin:0}
 }
+
+.boundary-note.regional span:first-child {width:14px; height:14px; border-radius:50%; background:#b95000; border:2px solid white; box-shadow:0 0 0 1px #b95000}
+.landmark {background:#334f5e; border:2px solid white; border-radius:50%; box-shadow:0 1px 4px #0008}

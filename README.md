@@ -4,9 +4,11 @@ The [White Family Outdoor Learning Center](https://drempe.github.io/wfolc-map/) 
 
 ## Terlingua Field Station
 
-The interactive regional map labels two landmarks near the field station. [Terlingua](https://www.tshaonline.org/handbook/entries/terlingua-tx) uses the Texas State Historical Association town coordinates. [Christmas Mountains](https://mapcarta.com/23383392) uses the GeoNames reference point for the range. Neither marker is the field station itself.
+`dist/data/terlingua.geojson` preserves the five vertices and closing coordinate of the single polygon in `JSG Terlingua Field Station.kmz` (October 19, 2026). Coordinates are WGS 84 longitude and latitude. The outline encloses about 44.7 acres (WGS 84 geodesic area). It is approximate and should not be used for surveying or access decisions. The regional marker represents the center of the bounding box. The source contains no individual building locations.
 
-The 40 acres and facilities description come from the [Jackson School announcement](https://www.jsg.utexas.edu/news/2026/02/new-west-texas-field-station/). The [USDA/USGS aerial imagery](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer) and [USGS topographic map](https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer) load over the network. If tiles are missing, a local latitude/longitude grid remains behind the landmarks. Use **Recenter** to return to the regional view after exploring the region.
+The interactive regional map labels two landmarks near the field station. [Terlingua](https://www.tshaonline.org/handbook/entries/terlingua-tx) uses the Texas State Historical Association town coordinates. [Christmas Mountains](https://mapcarta.com/23383392) uses the GeoNames reference point for the range. The orange marker identifies the field station.
+
+The 40 acres and facilities description come from the [Jackson School announcement](https://www.jsg.utexas.edu/news/2026/02/new-west-texas-field-station/). The [USDA/USGS aerial imagery](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer) and [USGS topographic map](https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer) load over the network. If tiles are missing, a local latitude/longitude grid remains behind the outline. Use **Recenter** to return to the property after exploring the region.
 
 ## Open locally
 
