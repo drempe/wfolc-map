@@ -115,11 +115,13 @@
     const notice = document.querySelector('.tile-status');
     const buttons = document.querySelectorAll('[data-basemap]');
     const detailBounds = {"terrain": [[29.420401223596617, -103.49445852424886], [29.426855377387476, -103.48736894462475]], "aerial": [[29.41849315505709, -103.49668763365355], [29.428760665200173, -103.48511982215123]]};
+    // Keep imagery below geology (380) and the property outline (Leaflet overlay pane, 400).
+    map.createPane('stationImagery').style.zIndex = 350;
     const aerialDetail = L.imageOverlay('assets/terlingua-aerial.webp',detailBounds.aerial,{
-      zIndex:2, attribution:'<a href="terlingua-data.html">USDA / TxGIO</a>'
+      pane:'stationImagery', zIndex:2, attribution:'<a href="terlingua-data.html">USDA / TxGIO</a>'
     });
     const relief = L.imageOverlay('assets/terlingua-terrain.webp',detailBounds.terrain,{
-      zIndex:3, attribution:'<a href="terlingua-data.html">USGS 3DEP</a>'
+      pane:'stationImagery', zIndex:3, attribution:'<a href="terlingua-data.html">USGS 3DEP</a>'
     });
     const detailStatus = document.querySelector('.detail-status');
     const checkbox = document.querySelector('#contours');
