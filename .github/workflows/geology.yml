@@ -1,0 +1,26 @@
+name: Check Terlingua geology sources
+on:
+  push:
+    branches: [terlingua-geology]
+    paths: ['tools/geology.py','.github/workflows/geology.yml']
+permissions:
+  contents: write
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GIS tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-gdal python3-numpy python3-pil
+      - name: Check extent and extract station geology
+        run: /usr/bin/python3 tools/geology.py
+      - name: Save source checks for review on the geology branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- sources/geology
+          if ! git diff --cached --quiet; then
+            git commit -m "Check public geologic map coverage at Terlingua"
+            git push origin HEAD:refs/heads/terlingua-geology
+          fi
