@@ -1,6 +1,12 @@
-# WFOLC Interactive Map
+# Jackson School field station maps
 
-An interactive map of the White Family Outdoor Learning Center, with aerial imagery, terrain, contours, site features, research equipment, and contact details. All map assets are included in this repository; the site runs without a map-service API key or build step.
+The [White Family Outdoor Learning Center](https://drempe.github.io/wfolc-map/) remains the default map. Its equipment links and bundled imagery work as before. Use the station tabs or search for Terlingua to open the [Terlingua Field Station map](https://drempe.github.io/wfolc-map/terlingua.html). Both maps use Leaflet without a build step or API key.
+
+## Terlingua Field Station
+
+The interactive regional map labels two landmarks near the field station. [Terlingua](https://www.tshaonline.org/handbook/entries/terlingua-tx) uses the Texas State Historical Association town coordinates. [Christmas Mountains](https://mapcarta.com/23383392) uses the GeoNames reference point for the range. Neither marker is the field station itself.
+
+The 40 acres and facilities description come from the [Jackson School announcement](https://www.jsg.utexas.edu/news/2026/02/new-west-texas-field-station/). The [USDA/USGS aerial imagery](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer) and [USGS topographic map](https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer) load over the network. If tiles are missing, a local latitude/longitude grid remains behind the landmarks. Use **Recenter** to return to the regional view after exploring the region.
 
 ## Open locally
 

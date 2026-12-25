@@ -4,19 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#bf5700">
-<meta name="description" content="Explore research installations, wells, and field infrastructure at the White Family Outdoor Learning Center.">
+<meta name="description" content="Explore the White Family Outdoor Learning Center and Terlingua Field Station on interactive Jackson School field maps.">
 <title>WFOLC | Interactive Site Map</title>
 <link rel="icon" href="assets/jackson-school.png" type="image/png">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
-<link rel="stylesheet" href="styles.css?v=20261102-restricted">
+<link rel="stylesheet" href="styles.css?v=20261225-stations">
 <script src="vendor/leaflet/leaflet.js" defer></script>
 <script src="vendor/leaflet/leaflet.markercluster.js" defer></script>
-<script src="app.js?v=20261102-restricted" defer></script>
+<script src="app.js?v=20261225-stations" defer></script>
 </head>
 <body>
 <header class="topbar">
- <a class="identity" href="./" aria-label="White Family Outdoor Learning Center, whole site"><img class="school-logo" src="assets/jackson-school.png" alt="The University of Texas at Austin, Jackson School of Geosciences"><h1>White Family Outdoor Learning Center</h1></a>
+ <div class="station-header">
+  <img class="school-logo" src="assets/jackson-school.png" alt="The University of Texas at Austin, Jackson School of Geosciences">
+  <h1 class="sr-only">White Family Outdoor Learning Center</h1>
+  <nav class="stations" aria-label="Field stations">
+   <a class="identity" href="./" aria-current="page" aria-label="White Family Outdoor Learning Center, whole site">White Family<span> Outdoor Learning Center</span></a>
+   <a href="terlingua.html" aria-label="Terlingua Field Station">Terlingua<span> Field Station</span></a>
+  </nav>
+ </div>
  <nav aria-label="Map controls">
   <div class="basemap-switch" role="group" aria-label="Map background"><button type="button" data-basemap="aerial" aria-pressed="true">Aerial</button><button type="button" data-basemap="terrain" aria-pressed="false">Terrain</button></div>
   <button type="button" id="layers-button" class="button" aria-expanded="false" aria-controls="layers-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/></svg>Layers</button>

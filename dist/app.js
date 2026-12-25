@@ -224,7 +224,14 @@
    const query=$('equipment-search').value.trim().toLowerCase();$('clear-search').hidden=!query;
    const list=$('search-results');list.replaceChildren();list.hidden=!query;if(!query)return;
    const found=allFeatures.filter(f=>[f.properties.name,f.properties.id,f.properties.contact,isProposed(f)?'proposed research infrastructure':category(f)==='facilities'?'site feature':'active research infrastructure'].some(value=>value?.toLowerCase().includes(query))).sort((a,b)=>a.properties.name.localeCompare(b.properties.name)).slice(0,25);
-   if(!found.length){const p=document.createElement('p');p.className='search-empty';p.textContent='No matching equipment, places or contacts';list.append(p);return;}
+   if(query.length>=3 && ['terlingua field station','jsg terlingua field station','big bend','west texas','christmas mountains'].some(name=>name.includes(query))){
+    const station=document.createElement('button');
+    station.type='button';station.className='search-result';
+    station.innerHTML='<span class="key research"></span><span>Terlingua Field Station<span class="result-contact">Open West Texas map</span></span>';
+    station.addEventListener('click',()=>location.assign('terlingua.html'));
+    list.append(station);
+   }
+   if(!found.length && !list.childElementCount){const p=document.createElement('p');p.className='search-empty';p.textContent='No matching equipment, places or contacts';list.append(p);return;}
    found.forEach(f=>{const p=f.properties;const button=document.createElement('button');button.type='button';button.className='search-result';const dot=document.createElement('span');dot.className=`key ${kind(f)==='well'?'well':kind(f)==='vms'?'bore':kind(f)==='facility'?'facility':kind(f)==='proposed'?'proposed':'research'}`;const text=document.createElement('span');text.textContent=p.name;const person=document.createElement('span');person.className='result-contact';person.textContent=category(f)==='facilities'?'Site feature':isProposed(f)?'Proposed research infrastructure':p.contact||'Contact not yet listed';text.append(person);button.append(dot,text);button.addEventListener('click',()=>selectFeature(f,{focus:true}));list.append(button);});
   }
   $('equipment-search').addEventListener('input',search);

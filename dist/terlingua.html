@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#bf5700">
+<meta name="description" content="Explore the White Family Outdoor Learning Center and Terlingua Field Station on interactive Jackson School field maps.">
+<title>Terlingua Field Station | Jackson School of Geosciences</title>
+<link rel="icon" href="assets/jackson-school.png" type="image/png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="styles.css?v=20261225-stations">
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script src="terlingua.js?v=20261225-stations" defer></script>
+</head>
+<body class="terlingua">
+<header class="topbar">
+ <div class="station-header">
+  <img class="school-logo" src="assets/jackson-school.png" alt="The University of Texas at Austin, Jackson School of Geosciences">
+  <h1 class="sr-only">Terlingua Field Station</h1>
+  <nav class="stations" aria-label="Field stations">
+   <a href="./" aria-label="White Family Outdoor Learning Center">White Family<span> Outdoor Learning Center</span></a>
+   <a href="terlingua.html" aria-current="page" aria-label="Terlingua Field Station">Terlingua<span> Field Station</span></a>
+  </nav>
+ </div>
+ <nav aria-label="Map controls">
+  <div class="basemap-switch" role="group" aria-label="Map background">
+   <button type="button" data-basemap="aerial" aria-pressed="false">Aerial</button>
+   <button type="button" data-basemap="topo" aria-pressed="true">Topo</button>
+  </div>
+  <button class="button" id="recenter" type="button">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>Recenter
+  </button>
+ </nav>
+</header>
+<main id="map-shell">
+ <div id="map" aria-label="Terlingua Field Station regional map showing the town of Terlingua and the Christmas Mountains"></div>
+ <details class="station-card card" open>
+  <summary>
+   <span class="region">Big Bend &nbsp; / &nbsp; West Texas</span>
+   <span class="station-title">Terlingua Field Station</span>
+  </summary>
+  <div class="station-copy">
+   <p>The Jackson School’s 40-acre field station lies outside Terlingua near the Christmas Mountains. A residence and separate laboratory support field courses and research in West Texas.</p>
+   <a href="https://www.jsg.utexas.edu/news/2026/02/new-west-texas-field-station/" target="_blank" rel="noopener noreferrer">About the station <span aria-hidden="true">↗</span></a>
+   <p class="map-scope">The map shows nearby landmarks. The property boundary is not shown.</p>
+  </div>
+ </details>
+ <div class="region-key card"><span aria-hidden="true"></span>Regional landmarks</div>
+ <div id="load-status" class="load-status" role="status">Loading map…</div>
+ <div class="tile-status" role="status" hidden>USGS background unavailable</div>
+</main>
+<noscript>This interactive map requires JavaScript.</noscript>
+</body>
+</html>
