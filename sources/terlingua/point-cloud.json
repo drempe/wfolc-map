@@ -1,0 +1,24 @@
+{
+  "tile": {
+    "title": "USGS Lidar Point Cloud TX_WestTexas_2018_D19 13RFN455550",
+    "downloadURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/TX_WestTexas_2018_D19/TX_WestTexas_B7_2018/LAZ/USGS_LPC_TX_WestTexas_2018_D19_13RFN455550.laz",
+    "metaUrl": "https://www.sciencebase.gov/catalog/item/5eff15d782ce0afb2440ceef",
+    "sizeInBytes": 104281885,
+    "boundingBox": {
+      "minX": -103.50020504691139,
+      "maxX": -103.48454682093241,
+      "minY": 29.41571929024606,
+      "maxY": 29.429427641110124
+    }
+  },
+  "stage": "fetch https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/TX_WestTexas_2018_D19/TX_WestTexas_B7_2018/LAZ/USGS_LPC_TX_WestTexas_2018_D19_13RFN455550.laz",
+  "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/LPC/Projects/TX_WestTexas_2018_D19/TX_WestTexas_B7_2018/LAZ/USGS_LPC_TX_WestTexas_2018_D19_13RFN455550.laz": [
+    "curl: (22) The requested URL returned error: 404\n",
+    0
+  ],
+  "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/TX_WestTexas_2018_D19/TX_WestTexas_B7_2018/LAZ/USGS_LPC_TX_WestTexas_2018_D19_13RFN455550.laz": [
+    "curl: (28) Operation timed out after 75000 milliseconds with 9207808 out of 104281885 bytes received\n",
+    9207808
+  ],
+  "error": "<class 'ValueError'> Source tile not retrieved"
+}
