@@ -9,7 +9,7 @@ const assert=require('node:assert/strict');
       const errors=[];
       page.on('pageerror',error=>errors.push(error.message));
       const base='https://drempe.github.io/wfolc-map/';
-      await page.goto(base+'terlingua.html?view=lidar&verify=20261225',{waitUntil:'domcontentloaded'});
+      await page.goto(base+'terlingua.html?view=lidar&verify=geology2',{waitUntil:'domcontentloaded'});
       await page.waitForSelector('img[src*="terlingua-terrain.webp"]');
       await page.waitForFunction(()=>[...document.querySelectorAll('.leaflet-image-layer')].every(im=>im.complete&&im.naturalWidth));
       await page.waitForSelector('path.property-line');
@@ -29,6 +29,31 @@ const assert=require('node:assert/strict');
       assert.equal(await page.locator('#unit-key>div').count(),12);
       const polygon=await page.locator('path.property-line').boundingBox();
       assert(polygon && polygon.width>90);
+      assert(!/The source scale|even at close zoom/.test(await page.locator('#geology-key').textContent()));
+      // Non-interactive images can hide clickable polygons. Sample the visible Qf fill too.
+      const clip={x:Math.round(polygon.x+polygon.width*.52)-2,
+        y:Math.round(polygon.y+polygon.height*.55)-2,width:5,height:5};
+      async function renderedColor(value) {
+        await page.locator('#opacity').evaluate((el,v)=>{
+          el.value=v;
+          el.dispatchEvent(new Event('input',{bubbles:true}));
+        },value);
+        const png=await page.screenshot({clip,animations:'disabled'});
+        return page.evaluate(async source=>{
+          const im=new Image();
+          im.src=source;
+          await im.decode();
+          const context=document.createElement('canvas').getContext('2d');
+          context.drawImage(im,0,0);
+          return Array.from(context.getImageData(2,2,1,1).data).slice(0,3);
+        },'data:image/png;base64,'+png.toString('base64'));
+      }
+      const baseRGB=await renderedColor(0);
+      const geologyRGB=await renderedColor(100);
+      assert(geologyRGB.every((c,i)=>Math.abs(c-[255,187,83][i])<6),JSON.stringify(geologyRGB));
+      assert(geologyRGB.some((c,i)=>Math.abs(c-baseRGB[i])>20));
+      const blended=await renderedColor(65);
+      assert(blended.every((c,i)=>Math.abs(c-(.35*baseRGB[i]+.65*geologyRGB[i]))<6));
       await page.mouse.click(polygon.x+polygon.width*0.52,polygon.y+polygon.height*0.55);
       await page.waitForSelector('.geology-popup');
       assert((await page.locator('.geology-popup').innerText()).includes('Qf'));
