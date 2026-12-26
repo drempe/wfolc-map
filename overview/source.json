@@ -1,0 +1,41 @@
+{
+  "admin_1_states_provinces": [
+    "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_1_states_provinces.zip",
+    24
+  ],
+  "rivers_lake_centerlines": [
+    "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+    47
+  ],
+  "state": "HTTP Error 504: Gateway Time-out",
+  "central": [
+    "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage",
+    {
+      "bbox": "1640000,7280000,1810000,7400000",
+      "bboxSR": 3083,
+      "imageSR": 3083,
+      "format": "tiff",
+      "f": "image",
+      "pixelType": "F32",
+      "size": "1700,1200",
+      "interpolation": "RSP_BilinearInterpolation",
+      "adjustAspectRatio": "false",
+      "renderingRule": "{\"rasterFunction\":\"None\"}"
+    },
+    [
+      1640000.0,
+      100.0,
+      0.0,
+      7400000.0,
+      0.0,
+      -100.0
+    ],
+    "PROJCS[\"NAD83 / Texas Centric Albers Equal Area\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SP",
+    [
+      61.09988021850586,
+      175.39463806152344,
+      409.80424499511713,
+      587.3394775390625
+    ]
+  ]
+}
