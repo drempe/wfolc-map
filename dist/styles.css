@@ -19,8 +19,12 @@
   color:var(--ink); text-decoration:none; border-bottom:4px solid transparent}
 .stations a[aria-current], .stations a:hover {color:#994600; border-bottom-color:var(--research)}
 .stations a[aria-current] {font-weight:bold}
-@media(max-width:1110px) {
-  .stations a:first-child span {display:none}
+@media(max-width:1280px) {
+  .stations a:nth-child(2) span {display:none}
+}
+@media(max-width:1040px) {
+  .stations a span {display:none}
+  .topbar .stations {gap:17px}
   .stations a {font-size:18px}
 }
 @media(max-width:850px) {
@@ -30,11 +34,12 @@
   .topbar {gap:6px}
 }
 @media(max-width:530px) {
-  .topbar .stations {gap:18px}
+  .topbar .stations {gap:14px}
   .stations a {font-size:16px}
 }
-@media(max-width:320px) {
-  .stations a span {display:none}
+@media(max-width:360px) {
+  .topbar .stations {gap:10px}
+  .stations a {font-size:14px}
   .topbar .basemap-switch button {padding-inline:10px}
   .topbar .button {padding-inline:8px; gap:4px}
 }
