@@ -1,0 +1,182 @@
+{
+  "state0": [
+    "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage",
+    {
+      "bbox": "600000,7450000,1200000,8100000",
+      "bboxSR": 3083,
+      "imageSR": 3083,
+      "format": "tiff",
+      "f": "image",
+      "pixelType": "F32",
+      "size": "900,975",
+      "interpolation": "RSP_BilinearInterpolation",
+      "adjustAspectRatio": "false",
+      "renderingRule": "{\"rasterFunction\":\"None\"}"
+    },
+    [
+      600000.0,
+      666.6666666666666,
+      0.0,
+      8100000.0,
+      0.0,
+      -666.6666666666666
+    ],
+    "PROJCS[\"NAD83 / Texas Centric Albers Equal Area\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SP",
+    [
+      762.0953369140625,
+      1669.6038208007812,
+      2485.745812988281,
+      3866.9765625
+    ]
+  ],
+  "state1": [
+    "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage",
+    {
+      "bbox": "1200000,7450000,1800000,8100000",
+      "bboxSR": 3083,
+      "imageSR": 3083,
+      "format": "tiff",
+      "f": "image",
+      "pixelType": "F32",
+      "size": "900,975",
+      "interpolation": "RSP_BilinearInterpolation",
+      "adjustAspectRatio": "false",
+      "renderingRule": "{\"rasterFunction\":\"None\"}"
+    },
+    [
+      1200000.0,
+      666.6666666666666,
+      0.0,
+      8100000.0,
+      0.0,
+      -666.6666666666666
+    ],
+    "PROJCS[\"NAD83 / Texas Centric Albers Equal Area\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SP",
+    [
+      93.04659271240234,
+      590.8961791992188,
+      1217.0540771484375,
+      1738.0052490234375
+    ]
+  ],
+  "state2": [
+    "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage",
+    {
+      "bbox": "1800000,7450000,2400000,8100000",
+      "bboxSR": 3083,
+      "imageSR": 3083,
+      "format": "tiff",
+      "f": "image",
+      "pixelType": "F32",
+      "size": "900,975",
+      "interpolation": "RSP_BilinearInterpolation",
+      "adjustAspectRatio": "false",
+      "renderingRule": "{\"rasterFunction\":\"None\"}"
+    },
+    [
+      1800000.0,
+      666.6666666666666,
+      0.0,
+      8100000.0,
+      0.0,
+      -666.6666666666666
+    ],
+    "PROJCS[\"NAD83 / Texas Centric Albers Equal Area\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SP",
+    [
+      4.540642738342285,
+      110.51521301269531,
+      364.59191436767566,
+      781.369140625
+    ]
+  ],
+  "state3": [
+    "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage",
+    {
+      "bbox": "600000,6800000,1200000,7450000",
+      "bboxSR": 3083,
+      "imageSR": 3083,
+      "format": "tiff",
+      "f": "image",
+      "pixelType": "F32",
+      "size": "900,975",
+      "interpolation": "RSP_BilinearInterpolation",
+      "adjustAspectRatio": "false",
+      "renderingRule": "{\"rasterFunction\":\"None\"}"
+    },
+    [
+      600000.0,
+      666.6666666666666,
+      0.0,
+      7450000.0,
+      0.0,
+      -666.6666666666666
+    ],
+    "PROJCS[\"NAD83 / Texas Centric Albers Equal Area\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SP",
+    [
+      0.0,
+      1446.7391357421875,
+      2401.1862915039055,
+      3238.239501953125
+    ]
+  ],
+  "state4": [
+    "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage",
+    {
+      "bbox": "1200000,6800000,1800000,7450000",
+      "bboxSR": 3083,
+      "imageSR": 3083,
+      "format": "tiff",
+      "f": "image",
+      "pixelType": "F32",
+      "size": "900,975",
+      "interpolation": "RSP_BilinearInterpolation",
+      "adjustAspectRatio": "false",
+      "renderingRule": "{\"rasterFunction\":\"None\"}"
+    },
+    [
+      1200000.0,
+      666.6666666666666,
+      0.0,
+      7450000.0,
+      0.0,
+      -666.6666666666666
+    ],
+    "PROJCS[\"NAD83 / Texas Centric Albers Equal Area\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SP",
+    [
+      0.0,
+      379.38140869140625,
+      1461.1548339843741,
+      3524.800537109375
+    ]
+  ],
+  "state5": [
+    "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage",
+    {
+      "bbox": "1800000,6800000,2400000,7450000",
+      "bboxSR": 3083,
+      "imageSR": 3083,
+      "format": "tiff",
+      "f": "image",
+      "pixelType": "F32",
+      "size": "900,975",
+      "interpolation": "RSP_BilinearInterpolation",
+      "adjustAspectRatio": "false",
+      "renderingRule": "{\"rasterFunction\":\"None\"}"
+    },
+    [
+      1800000.0,
+      666.6666666666666,
+      0.0,
+      7450000.0,
+      0.0,
+      -666.6666666666666
+    ],
+    "PROJCS[\"NAD83 / Texas Centric Albers Equal Area\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SP",
+    [
+      0.0,
+      0.0,
+      72.93876113891585,
+      169.66168212890625
+    ]
+  ]
+}
