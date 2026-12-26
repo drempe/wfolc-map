@@ -1,26 +1,29 @@
-name: Build Texas overview geography
+name: Check station navigation
 on:
   push:
     branches: [texas-overview]
-    paths: ['tools/overview.py','.github/workflows/overview.yml']
+    paths: ['tools/test-overview.cjs','.github/workflows/overview.yml','jsg-field-stations/**','dist/**']
 permissions:
   contents: write
 jobs:
-  geography:
+  browser:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-      - name: Install GIS dependencies
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-gdal python3-numpy python3-pil
-      - name: Extract Texas relief, borders and rivers
-        run: /usr/bin/python3 tools/overview.py
-      - name: Store derived geography for map review
+      - name: Check desktop and phone views in Chrome
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          ln -s dist wfolc-map
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          node tools/test-overview.cjs
+      - name: Save public map previews
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- overview
+          git add -- review
           if ! git diff --cached --quiet; then
-            git commit -m "Prepare public geography for the field station overview"
+            git commit -m "Review statewide map and navigation at phone and desktop sizes"
             git push origin HEAD:refs/heads/texas-overview
           fi

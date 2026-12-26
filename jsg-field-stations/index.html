@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#bf5700">
+<title>JSG Field Stations | Jackson School of Geosciences</title>
+<meta name="description" content="Explore UT Austin field stations across Texas and open the Jackson School’s interactive maps of Terlingua and the White Family Outdoor Learning Center.">
+<link rel="stylesheet" href="stations.css">
+<script src="stations.js" defer></script>
+</head>
+<body>
+<header>
+  <img src="/wfolc-map/assets/jackson-school.png" width="1854" height="225" alt="The University of Texas at Austin, Jackson School of Geosciences">
+  <h1>JSG Field Stations</h1>
+</header>
+<main>
+  <section class="atlas" aria-label="Texas field station map">
+    <div class="toolbar">
+      <div class="switch" role="group" aria-label="Map area" hidden>
+        <button data-view="texas" aria-pressed="true">All Texas</button>
+        <button data-view="central" aria-pressed="false">Central Texas</button>
+      </div>
+      <div class="legend"><span class="jsg">JSG</span><span>Other UT</span><span class="planned" hidden>Planned</span></div>
+    </div>
+    <div class="sheet">
+      <div class="map">
+        <img id="terrain" src="texas.webp" alt="Texas shaded relief" fetchpriority="high">
+        <div id="features"></div>
+      </div>
+    </div>
+    <div class="credits">
+      <span id="status" aria-live="polite">Select a station to explore.</span>
+      <span>USGS 3DEP · Natural Earth</span>
+    </div>
+    <noscript>Use the directory to visit each station.</noscript>
+  </section>
+  <nav aria-label="Station directory" id="directory">
+    <section class="featured">
+      <h2 class="jsg">Jackson School of Geosciences</h2>
+      <a id="terlingua" href="/wfolc-map/terlingua.html">
+        <span><strong>Terlingua Field Station</strong><small>Big Bend region</small></span>
+        <span class="action">Open map</span>
+      </a>
+      <a id="white" href="/wfolc-map/wfolc.html">
+        <span><strong>White Family Outdoor Learning Center</strong><small>Texas Hill Country · WFOLC</small></span>
+        <span class="action">Open map</span>
+      </a>
+    </section>
+    <section class="others">
+      <h2>Other UT Austin stations</h2>
+      <a id="brackenridge" href="https://fieldstations.utexas.edu/field-stations/brackenridge-field-laboratory">
+        <span><strong>Brackenridge Field Laboratory</strong><small>Austin</small></span>
+      </a>
+      <a id="wildflower" href="https://fieldstations.utexas.edu/field-stations/wildflower-center">
+        <span><strong>Lady Bird Johnson Wildflower Center</strong><small>Austin</small></span>
+      </a>
+      <a id="marine" href="https://fieldstations.utexas.edu/field-stations/marine-science-institute">
+        <span><strong>Marine Science Institute</strong><small>Port Aransas</small></span>
+      </a>
+      <a id="mcdonald" href="https://fieldstations.utexas.edu/field-stations/mcdonald-observatory">
+        <span><strong>McDonald Observatory</strong><small>Davis Mountains</small></span>
+      </a>
+      <a id="stengl" href="https://fieldstations.utexas.edu/field-stations/stengl-lost-pines">
+        <span><strong>Stengl Lost Pines Biological Station</strong><small>Bastrop County</small></span>
+      </a>
+      <a id="hill" href="https://fieldstations.utexas.edu/field-stations/hill-country-field-station">
+        <span><strong>Hill Country Field Station</strong><small>Dripping Springs area · Planned</small></span>
+      </a>
+    </section>
+    <a class="network" href="https://fieldstations.utexas.edu/field-stations">Texas Field Station Network</a>
+  </nav>
+</main>
+</body>
+</html>
