@@ -1,6 +1,17 @@
 # Jackson School field station maps
 
-The [White Family Outdoor Learning Center](https://drempe.github.io/wfolc-map/) remains the default map. Its equipment links and bundled imagery work as before. Use the station tabs or search for Terlingua to open the [Terlingua Field Station map](https://drempe.github.io/wfolc-map/terlingua.html). Both maps use Leaflet without a build step or API key.
+[JSG Field Stations](https://drempe.github.io/jsg-field-stations/) shows the statewide overview and Central Texas detail. The landing page lives in [drempe.github.io/jsg-field-stations](https://github.com/drempe/drempe.github.io/tree/main/jsg-field-stations). The two detailed Leaflet maps live in this repository.
+
+- [White Family Outdoor Learning Center](https://drempe.github.io/wfolc-map/wfolc.html)
+- [Terlingua Field Station](https://drempe.github.io/wfolc-map/terlingua.html)
+
+The old root URL redirects to the overview. Legacy links with an `#asset=` fragment still open the requested equipment at White Family.
+
+## Texas overview
+
+The directory uses the [Texas Field Station Network](https://fieldstations.utexas.edu/field-stations) for UT Austin station profiles. The two JSG links open the detailed maps above. The planned Hill Country marker indicates the general Dripping Springs area. Overview markers are for orientation only.
+
+The statewide and Central Texas images use shaded relief from [USGS 3DEP](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer) with [Natural Earth](https://www.naturalearthdata.com/) 1:10m state boundaries and rivers. Coordinates in the landing page’s `stations.js` are NAD83 / Texas Centric Albers (EPSG:3083), in kilometers. The statewide image spans easting 600–2400 and northing 6800–8100. The central image spans easting 1640–1810 and northing 7280–7400. Label positions are percentages, independent of symbol locations.
 
 ## Terlingua Field Station
 
@@ -28,7 +39,7 @@ Serve the `dist` directory with any static web server. For example:
 python3 -m http.server 8765 --directory dist
 ```
 
-Then open `http://localhost:8765`.
+Then open `http://localhost:8765/wfolc.html` or `http://localhost:8765/terlingua.html`.
 
 ## Publish on GitHub Pages
 
