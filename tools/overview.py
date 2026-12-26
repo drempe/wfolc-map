@@ -43,8 +43,6 @@ def vectors(name,kind):
             data.append([attr,json.loads(c.SimplifyPreserveTopology(150).ExportToJson(['COORDINATE_PRECISION=0']))])
         (out/(name+'.json')).write_text(json.dumps(data,separators=(',',':')))
         return [url,len(data)]
-for key in ('admin_1_states_provinces','rivers_lake_centerlines'):
-    record(key,lambda:vectors(key,'cultural' if key.startswith('admin') else 'physical'))
 def height(name,extent,size,pixel):
     endpoint='https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage'
     args=dict(bbox=','.join(map(str,extent)),bboxSR=3083,imageSR=3083,format='tiff',f='image',pixelType='F32',size=','.join(map(str,size)),interpolation='RSP_BilinearInterpolation',adjustAspectRatio='false',renderingRule='{"rasterFunction":"None"}')
@@ -57,5 +55,12 @@ def height(name,extent,size,pixel):
     z=np.where((a<0)|(a>4000)|~np.isfinite(a),0,a)
     Image.fromarray(np.round(z).astype('uint16')).save(out/(name+'.png'))
     return [endpoint,args,ds.GetGeoTransform(),ds.GetProjection()[:100],np.percentile(z,[0,50,95,100]).tolist()]
-record('state',lambda:height('state',[600000,6800000,2400000,8100000],[2700,1950],666.67))
-record('central',lambda:height('central',[1640000,7280000,1810000,7400000],[1700,1200],100))
+from concurrent.futures import ThreadPoolExecutor
+def piece(n):
+    x,y=600000+n%3*600000,8100000-n//3*650000
+    name='state'+str(n)
+    try: return name,height(name,[x,y-650000,x+600000,y],[900,975],666.67)
+    except Exception as e: return name,str(e)
+with ThreadPoolExecutor(3) as pool:
+    info.update(pool.map(piece,range(6)))
+(out/'parts.json').write_text(json.dumps(info,indent=2))
