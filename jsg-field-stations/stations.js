@@ -8,7 +8,7 @@ const sites = {
   marine: [1790.28,7083.82,'Marine Science Institute','Marine Science'],
   brackenridge: [1713.34,7353.67,'Brackenridge Field Lab','Brackenridge'],
   wildflower: [1704.67,7342.54,'Wildflower Center'],
-  hill: [1684.03,7344.06,'Hill Country · Planned','Hill Country*'],
+  hill: [1684.03,7344.06,'Hill Country · Planned','Hill Country'],
   stengl: [1772.15,7334.08,'Stengl Lost Pines','Stengl'],
   cluster: [1723,7351,'4 near Austin +']
 };
@@ -16,14 +16,14 @@ const views = {
   texas: {
     bounds: [600,8100,1800,1300],
     // Label centers as percentages of the relief image.
-    labels: {terlingua:[23,77],white:[52,69],mcdonald:[16,44],marine:[79,86],cluster:[76,46]},
+    labels: {terlingua:[23,77],white:[52,71],mcdonald:[21,35],marine:[79,88],cluster:[76,46]},
     towns: {'Amarillo':[1333,7900], 'Dallas':[1799,7633], 'El Paso':[887,7534], 'Houston':[1947,7303], 'Lubbock':[1328,7719]},
     caption: 'Select a station or zoom in near Austin.',
     scale: 200
   },
   central: {
     bounds: [1640,7400,170,120],
-    labels: {white:[20,72],hill:[21,29],brackenridge:[58,22],wildflower:[51,62],stengl:[81,42]},
+    labels: {white:[20,72],hill:[21,29],brackenridge:[58,24],wildflower:[51,62],stengl:[81,42]},
     towns: {'San Marcos':[1698.6,7308.5], 'Round Rock':[1722.2,7379], 'Austin':[1717,7352]},
     caption: 'Hill Country is planned. Its location is approximate.',
     scale: 20
@@ -56,14 +56,16 @@ function show(area) {
   features.append(leaders);
   for(const [name,xy] of Object.entries(towns)) {
     const town = document.createElement('span');
-    town.className = 'town';
+    town.className = name==='Houston' ? 'town west' : 'town';
     town.textContent = name;
     position(town,...point(...xy));
   }
   const bar = document.createElement('span');
   bar.className = 'scale';
   bar.style.width = 100*scale/width+'%';
-  bar.textContent = scale+' km';
+  const distance = document.createElement('span');
+  distance.textContent = scale+' km';
+  bar.append(distance);
   features.append(bar);
   for(const [id,[lx,ly]] of Object.entries(labels)) {
     const [east,north,name,short] = sites[id];

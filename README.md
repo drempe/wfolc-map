@@ -7,6 +7,12 @@
 
 The old root URL redirects to the overview. Legacy links with an `#asset=` fragment still open the requested equipment at White Family.
 
+## Texas overview
+
+The directory uses the [Texas Field Station Network](https://fieldstations.utexas.edu/field-stations) for UT Austin station profiles. The two JSG links open the detailed maps above. The planned Hill Country marker indicates the general Dripping Springs area. Overview markers are for orientation only.
+
+The statewide and Central Texas images use shaded relief from [USGS 3DEP](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer) with [Natural Earth](https://www.naturalearthdata.com/) 1:10m state boundaries and rivers. Coordinates in the landing page’s `stations.js` are NAD83 / Texas Centric Albers (EPSG:3083), in kilometers. The statewide image spans easting 600–2400 and northing 6800–8100. The central image spans easting 1640–1810 and northing 7280–7400. Label positions are percentages, independent of symbol locations.
+
 ## Terlingua Field Station
 
 `dist/data/terlingua.geojson` preserves the five vertices and closing coordinate of the single polygon in `JSG Terlingua Field Station.kmz` (October 19, 2026). Coordinates are WGS 84 longitude and latitude. The outline encloses about 44.7 acres (WGS 84 geodesic area). It is approximate and should not be used for surveying or access decisions. The regional marker represents the center of the bounding box. The source contains no individual building locations.

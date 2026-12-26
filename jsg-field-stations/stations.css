@@ -51,8 +51,8 @@ line {stroke:var(--symbol); stroke-width:1.5px}
  transform:translate(-2px,-50%); color:#37423d; text-shadow:0 0 4px white,0 0 2px white}
 .town::before {content:''; background:#37423d; border-radius:50%; height:4px; width:4px}
 .scale {bottom:7%; left:6%; font-size:clamp(10px,1.4cqw,14px); border:solid; border-width:0 1px 2px; line-height:1; height:6px}
-.scale::first-line {line-height:1}
-.scale {line-height:0; padding-bottom:4px; text-indent:0; align-content:end}
+.scale span {position:absolute; bottom:6px}
+.town.west {flex-direction:row-reverse; transform:translate(calc(-100% + 2px),-50%)}
 .short {display:none}
 #directory {border-left:1px solid var(--border); padding:clamp(18px,2vw,32px); display:flex; flex-direction:column; justify-content:center}
 h2 {gap:5px; font-size:12px; color:var(--symbol); letter-spacing:.105em; text-transform:uppercase; margin:0 0 8px}
@@ -72,10 +72,10 @@ small {display:block; margin-top:4px; font-size:13px; color:#566961}
 @container (max-width:670px) {
  .long {display:none}
  .short {display:block}
- .tag {font-size:clamp(11px,2.5cqw,14px); padding:.55em .56em}
+ .tag {font-size:clamp(11px,2.7cqw,14px); padding:.62em .56em}
  .tag.jsg {font-size:clamp(13px,3cqw,16px)}
  .town {display:none}
- .pin[data-site=cluster] {display:none}
+ .pin[data-site=cluster] {width:10px; transform:translate(-18%,-85%)}
  .pin.jsg {width:15px}
  .scale {font-size:10px}
 }
@@ -98,7 +98,7 @@ small {display:block; margin-top:4px; font-size:13px; color:#566961}
  #directory {padding-top:21px}
  h2 {font-size:11px; letter-spacing:.08em}
 }
-@media(max-width:390px) {
+@media(max-width:435px) {
  .legend {gap:8px}
  .switch button {padding:9px 6px}
  .legend .planned {display:none}

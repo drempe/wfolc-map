@@ -1,6 +1,6 @@
 const {chromium}=require('playwright-core');
 const fs=require('fs'),assert=require('node:assert/strict');
-const live=false;
+const live=true;
 const base=live?'https://drempe.github.io':'http://127.0.0.1:8765';
 const stamp='?verify=texas01';
 const overview=base+'/jsg-field-stations/';
@@ -14,12 +14,12 @@ function write(){fs.writeFileSync('review/results.json',JSON.stringify(checks,nu
    const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
    const errors=[];
    const results=checks[width]={errors};
-   page.setDefaultTimeout(12000);
+   page.setDefaultTimeout(24000);
    page.on('pageerror',err=>errors.push(err.message));
    const test=async name=>{
      results[name]=await page.evaluate(()=>{
        const box=e=>e.getBoundingClientRect();
-       const elements=[...document.querySelectorAll('.tag,.stations a,.basemap-switch button,.topbar .button')].filter(e=>e.offsetWidth);
+       const elements=[...document.querySelectorAll('.tag,.town,.stations a,.basemap-switch button,.topbar .button')].filter(e=>e.offsetWidth);
        const faults=[];
        for(let i=0;i<elements.length;i++){
          const a=box(elements[i]);
@@ -39,10 +39,20 @@ function write(){fs.writeFileSync('review/results.json',JSON.stringify(checks,nu
      assert.equal(await page.locator('.tag').count(),5);
      assert.equal(await page.locator('.others a[href^="https://fieldstations.utexas.edu/"]').count(),6);
      await test('state');
+     await page.locator('header img').evaluate(img=>img.decode());
+     const matched=await page.evaluate(()=>[...document.querySelectorAll('.tag[href]')].every(el=>el.href===document.getElementById(el.dataset.site).href));
+     assert(matched);
+     results.directory=true;
      await page.locator('.tag[data-site=cluster]').click();
      await page.locator('#terrain').evaluate(img=>img.decode());
      assert.equal(await page.locator('.tag').count(),5);
      await test('central');
+     assert(await page.evaluate(()=>[...document.querySelectorAll('.tag[href]')].every(el=>el.href===document.getElementById(el.dataset.site).href)));
+     await page.locator('.tag[data-site=white]').click();
+     await page.waitForSelector('.leaflet-image-layer');
+     await page.locator('.stations a').first().click();
+     await page.waitForSelector('.tag');
+     results.whiteFromOverview=true;
      await page.locator('[data-view=texas]').click();
      await page.locator('.tag[data-site=terlingua]').click();
      await page.waitForSelector('path.property-line');
