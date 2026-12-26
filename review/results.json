@@ -2,56 +2,74 @@
   "320": {
     "errors": [],
     "state": [],
+    "directory": true,
     "central": [],
+    "whiteFromOverview": true,
     "terlingua": [],
     "geology": true,
     "white": [],
+    "redirect": "https://drempe.github.io/jsg-field-stations/?verify=texas01",
     "equipment": "TxSON NiSAR - Main"
   },
   "390": {
     "errors": [],
     "state": [],
+    "directory": true,
     "central": [],
+    "whiteFromOverview": true,
     "terlingua": [],
     "geology": true,
     "white": [],
+    "redirect": "https://drempe.github.io/jsg-field-stations/?verify=texas01",
     "equipment": "TxSON NiSAR - Main"
   },
   "855": {
     "errors": [],
     "state": [],
+    "directory": true,
     "central": [],
+    "whiteFromOverview": true,
     "terlingua": [],
     "geology": true,
     "white": [],
+    "redirect": "https://drempe.github.io/jsg-field-stations/?verify=texas01",
     "equipment": "TxSON NiSAR - Main"
   },
   "1024": {
     "errors": [],
     "state": [],
+    "directory": true,
     "central": [],
+    "whiteFromOverview": true,
     "terlingua": [],
     "geology": true,
     "white": [],
+    "redirect": "https://drempe.github.io/jsg-field-stations/?verify=texas01",
     "equipment": "TxSON NiSAR - Main"
   },
   "1281": {
     "errors": [],
     "state": [],
+    "directory": true,
     "central": [],
+    "whiteFromOverview": true,
     "terlingua": [],
     "geology": true,
     "white": [],
+    "redirect": "https://drempe.github.io/jsg-field-stations/?verify=texas01",
     "equipment": "TxSON NiSAR - Main"
   },
   "1366": {
     "errors": [],
     "state": [],
+    "directory": true,
     "central": [],
+    "whiteFromOverview": true,
     "terlingua": [],
     "geology": true,
     "white": [],
+    "redirect": "https://drempe.github.io/jsg-field-stations/?verify=texas01",
     "equipment": "TxSON NiSAR - Main"
   },
-  "live": false
+  "live": true
 }
